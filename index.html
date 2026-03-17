@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Business Administration Revision Quiz</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app">
+    <header class="header">
+      <h1>Business Administration Revision Quiz</h1>
+      <p>Test mode: 100 questions, one-by-one, with instant correct-answer feedback.</p>
+      <p class="controls-hint">Keyboard: ↑/↓ choose option, Enter submit/next, ←/→ navigate, F flag.</p>
+    </header>
+
+    <section id="quiz-card" class="card">
+      <div class="status-row">
+        <span id="progress">Question 1 / 100</span>
+        <span id="score">Score: 0</span>
+      </div>
+      <div class="status-row">
+        <span id="streak">Streak: 0</span>
+      </div>
+      <div class="progress-track" aria-hidden="true">
+        <div id="progress-bar" class="progress-bar"></div>
+      </div>
+
+      <div id="question-panel" class="question-panel">
+        <h2 id="question-text"></h2>
+        <form id="options-form" class="options"></form>
+      </div>
+
+      <div id="feedback" class="feedback hidden"></div>
+
+      <div class="actions">
+        <button id="prev-btn" class="btn" type="button">Previous</button>
+        <button id="flag-btn" class="btn" type="button">Flag</button>
+        <button id="submit-btn" class="btn primary" type="button">Submit Answer</button>
+        <button id="next-btn" class="btn" type="button">Next Question</button>
+        <button id="finish-btn" class="btn primary" type="button">Finish Quiz</button>
+      </div>
+
+      <div class="navigator">
+        <h3>Question Navigation</h3>
+        <div id="question-nav" class="question-nav"></div>
+        <div class="flagged-wrap">
+          <strong>Flagged:</strong>
+          <div id="flagged-list">None</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="result-card" class="card hidden">
+      <h2>Quiz Finished</h2>
+      <p id="final-score"></p>
+      <p id="final-details"></p>
+      <button id="restart-btn" class="btn primary" type="button">Restart Quiz</button>
+      <div id="review-list" class="review-list"></div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
