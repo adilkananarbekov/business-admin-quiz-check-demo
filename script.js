@@ -304,7 +304,7 @@ function renderNavigator() {
       btn.classList.add("current");
     }
     if (qState.answered) {
-      btn.classList.add("answered");
+      btn.classList.add(qState.isCorrect ? "answered-correct" : "answered-wrong");
     }
     if (qState.flagged) {
       btn.classList.add("flagged");

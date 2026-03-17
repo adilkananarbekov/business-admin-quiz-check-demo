@@ -232,14 +232,20 @@ body {
 }
 
 .qnav-btn.current {
-  background: #16a34a;
-  color: #fff;
-  border-color: #16a34a;
+  box-shadow: inset 0 0 0 2px #2563eb;
+  font-weight: 700;
 }
 
-.qnav-btn.answered {
+.qnav-btn.answered-correct {
   background: #ecfdf3;
   border-color: #16a34a;
+  color: #166534;
+}
+
+.qnav-btn.answered-wrong {
+  background: #fef2f2;
+  border-color: #dc2626;
+  color: #991b1b;
 }
 
 .qnav-btn.flagged {
