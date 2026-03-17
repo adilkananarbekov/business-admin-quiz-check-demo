@@ -161,6 +161,96 @@ const concepts = [
   }
 ];
 
+const sourcePhrases = {
+  "CRM": "Customer Relationship Management (CRM) systems are software platforms used to track, organize, and manage all interactions between a company and its customers.",
+  "ERP": "Enterprise Resource Planning (ERP) systems are integrated software platforms designed to manage and coordinate all major business processes within a single organization.",
+  "KPI": "Managers use dashboards and analytical reports to monitor performance, identify trends, and make data-driven decisions based on aggregated system data.",
+  "API": "In the final stage, you will need to analyze how different systems exchange data and form a unified digital business environment.",
+  "Dashboard": "Managers use dashboards and analytical reports to monitor performance, identify trends, and make data-driven decisions.",
+  "Data Integration": "ERP, CRM, accounting, project management, and analytics tools form a connected ecosystem.",
+  "Digital Transformation": "Modern businesses operate through software.",
+  "Accounting Software": "Tracks income and expenses. Generates financial reports.",
+  "HRM System": "HR information systems track employee records, roles, access rights, attendance, and payroll.",
+  "Sales Pipeline": "Tracks leads and customers. Sales pipelines and funnels.",
+  "Inventory Management": "ERP platforms integrate finance, HR, inventory, and operations within a single system.",
+  "Payroll": "Financial transactions, invoices, salaries, and budgets are recorded and processed through accounting and ERP systems.",
+  "Analytics Tools": "Analytics tools are software systems that collect, process, and visualize business data to support managerial and operational decision-making.",
+  "ROI": "Organizations use analytics tools to transform raw data into meaningful insights.",
+  "SSOT": "ERP systems provide a single source of truth, meaning all departments work with the same data in real time.",
+  "Workflow Automation": "Learning how these processes are executed, automated, and monitored using software systems.",
+  "Cloud-Based Software": "Decisions, money, customers, employees are all DIGITAL.",
+  "On-Premise Software": "Modern IT teams do not work with a single system in isolation.",
+  "Scalability": "If we have too many leads (>500), the team gets tired and the close rate drops to 10%.",
+  "Compliance": "You are expected to communicate respectfully, meet deadlines, and follow academic integrity standards."
+};
+
+const i18n = {
+  en: {
+    title: "Business Administration Revision Quiz",
+    subtitle: "Test mode: 100 questions, one-by-one, with instant correct-answer feedback.",
+    controlsHint: "Keyboard: ↑/↓ choose option, Enter submit/next, ←/→ navigate, F flag.",
+    progress: "Question",
+    score: "Score:",
+    streak: "Streak:",
+    prev: "Previous",
+    next: "Next Question",
+    submit: "Submit Answer",
+    finish: "Finish Quiz",
+    flag: "Flag",
+    unflag: "Unflag",
+    navTitle: "Question Navigation",
+    flaggedLabel: "Flagged:",
+    none: "None",
+    resultTitle: "Quiz Finished",
+    restart: "Restart Quiz",
+    correct: "Correct!",
+    incorrect: "Not correct.",
+    correctAnswer: "Correct answer",
+    slidePhrase: "Slide phrase",
+    why: "Why",
+    chooseAlert: "Please choose an option before submitting.",
+    unansweredAlert: "You still have {count} unanswered question(s). Please answer them before finishing.",
+    finalScore: "Final score:",
+    details: "Best streak: {streak} | Flagged: {flagged}",
+    reviewCorrect: "Correct",
+    reviewWrong: "Wrong",
+    flaggedTag: "(Flagged)",
+    qPrefix: "Q"
+  },
+  ru: {
+    title: "Тест по Business Administration Software",
+    subtitle: "Режим теста: 100 вопросов, по одному, с мгновенным показом правильного ответа.",
+    controlsHint: "Клавиатура: ↑/↓ выбор варианта, Enter отправить/дальше, ←/→ навигация, F флаг.",
+    progress: "Вопрос",
+    score: "Баллы:",
+    streak: "Серия:",
+    prev: "Назад",
+    next: "Следующий вопрос",
+    submit: "Отправить ответ",
+    finish: "Завершить тест",
+    flag: "Флаг",
+    unflag: "Убрать флаг",
+    navTitle: "Навигация по вопросам",
+    flaggedLabel: "С флагом:",
+    none: "Нет",
+    resultTitle: "Тест завершен",
+    restart: "Начать заново",
+    correct: "Верно!",
+    incorrect: "Неверно.",
+    correctAnswer: "Правильный ответ",
+    slidePhrase: "Фраза из слайдов",
+    why: "Почему",
+    chooseAlert: "Пожалуйста, выберите вариант перед отправкой.",
+    unansweredAlert: "У вас осталось {count} неотвеченных вопросов. Ответьте на них перед завершением.",
+    finalScore: "Итоговый балл:",
+    details: "Лучшая серия: {streak} | С флагом: {flagged}",
+    reviewCorrect: "Верно",
+    reviewWrong: "Неверно",
+    flaggedTag: "(С флагом)",
+    qPrefix: "В"
+  }
+};
+
 function shuffle(arr) {
   const copy = [...arr];
   for (let i = copy.length - 1; i > 0; i -= 1) {
@@ -171,9 +261,7 @@ function shuffle(arr) {
 }
 
 function createOptions(correctTerm) {
-  const pool = concepts
-    .map((item) => item.term)
-    .filter((term) => term !== correctTerm);
+  const pool = concepts.map((item) => item.term).filter((term) => term !== correctTerm);
   const distractors = shuffle(pool).slice(0, 3);
   const options = shuffle([correctTerm, ...distractors]);
   return {
@@ -182,55 +270,43 @@ function createOptions(correctTerm) {
   };
 }
 
-function generateQuestions() {
+function buildQuestionText(item, index, lang) {
+  if (lang === "ru") {
+    if (index === 1) return `Какой термин лучше всего соответствует этому определению: "${item.definition}"`;
+    if (index === 2) return `Какой термин в основном используется для: "${item.useCase}"?`;
+    if (index === 3) return `В конспекте ключевое слово "${item.keyword}" относится к какому термину?`;
+    if (index === 4) return `Какой термин соответствует утверждению: "${item.fact}"`;
+    return `Сценарий: ${item.scenario} Какой термин подходит лучше всего?`;
+  }
+
+  if (index === 1) return `Which term best matches this definition: "${item.definition}"`;
+  if (index === 2) return `Which term is mainly used for: "${item.useCase}"?`;
+  if (index === 3) return `In revision notes, the keyword "${item.keyword}" refers to which term?`;
+  if (index === 4) return `Which term matches this statement: "${item.fact}"`;
+  return `Scenario: ${item.scenario} What is the best matching term?`;
+}
+
+function generateQuestions(lang) {
   const generated = [];
 
   concepts.forEach((item) => {
-    const q1 = createOptions(item.term);
-    generated.push({
-      question: `Which term best matches this definition: "${item.definition}"`,
-      options: q1.options,
-      answerIndex: q1.answerIndex,
-      explanation: item.definition
-    });
-
-    const q2 = createOptions(item.term);
-    generated.push({
-      question: `Which term is mainly used for: "${item.useCase}"?`,
-      options: q2.options,
-      answerIndex: q2.answerIndex,
-      explanation: item.definition
-    });
-
-    const q3 = createOptions(item.term);
-    generated.push({
-      question: `In revision notes, the keyword "${item.keyword}" refers to which term?`,
-      options: q3.options,
-      answerIndex: q3.answerIndex,
-      explanation: item.definition
-    });
-
-    const q4 = createOptions(item.term);
-    generated.push({
-      question: `Which term matches this statement: "${item.fact}"`,
-      options: q4.options,
-      answerIndex: q4.answerIndex,
-      explanation: item.definition
-    });
-
-    const q5 = createOptions(item.term);
-    generated.push({
-      question: `Scenario: ${item.scenario} What is the best matching term?`,
-      options: q5.options,
-      answerIndex: q5.answerIndex,
-      explanation: item.definition
-    });
+    for (let i = 1; i <= 5; i += 1) {
+      const choice = createOptions(item.term);
+      generated.push({
+        question: buildQuestionText(item, i, lang),
+        options: choice.options,
+        answerIndex: choice.answerIndex,
+        explanation: item.definition,
+        sourcePhrase: sourcePhrases[item.term] || item.definition
+      });
+    }
   });
 
   return generated;
 }
 
-let questions = shuffle(generateQuestions()).map((q, idx) => ({ ...q, id: idx + 1 }));
+let currentLang = "en";
+let questions = shuffle(generateQuestions(currentLang)).map((q, idx) => ({ ...q, id: idx + 1 }));
 
 function createState() {
   return {
@@ -247,6 +323,15 @@ function createState() {
 }
 
 let state = createState();
+
+const quizTitleEl = document.getElementById("quiz-title");
+const quizSubtitleEl = document.getElementById("quiz-subtitle");
+const controlsHintEl = document.getElementById("controls-hint");
+const navTitleEl = document.getElementById("nav-title");
+const flaggedLabelEl = document.getElementById("flagged-label");
+const resultTitleEl = document.getElementById("result-title");
+const langEnBtn = document.getElementById("lang-en");
+const langRuBtn = document.getElementById("lang-ru");
 
 const quizCard = document.getElementById("quiz-card");
 const resultCard = document.getElementById("result-card");
@@ -270,6 +355,18 @@ const finalDetailsEl = document.getElementById("final-details");
 const reviewListEl = document.getElementById("review-list");
 const restartBtn = document.getElementById("restart-btn");
 
+function t(key) {
+  return i18n[currentLang][key];
+}
+
+function formatMessage(key, vars) {
+  let value = t(key);
+  Object.keys(vars).forEach((name) => {
+    value = value.replace(`{${name}}`, String(vars[name]));
+  });
+  return value;
+}
+
 function getQuestionState(index = state.currentIndex) {
   return state.questionStates[index];
 }
@@ -286,10 +383,24 @@ function getUnansweredCount() {
   return questions.length - getAnsweredCount();
 }
 
+function updateStaticText() {
+  document.title = t("title");
+  document.documentElement.lang = currentLang;
+  quizTitleEl.textContent = t("title");
+  quizSubtitleEl.textContent = t("subtitle");
+  controlsHintEl.textContent = t("controlsHint");
+  navTitleEl.textContent = t("navTitle");
+  flaggedLabelEl.textContent = t("flaggedLabel");
+  resultTitleEl.textContent = t("resultTitle");
+  restartBtn.textContent = t("restart");
+  langEnBtn.classList.toggle("active", currentLang === "en");
+  langRuBtn.classList.toggle("active", currentLang === "ru");
+}
+
 function updateStatus() {
-  progressEl.textContent = `Question ${state.currentIndex + 1} / ${questions.length}`;
-  scoreEl.textContent = `Score: ${getScore()}`;
-  streakEl.textContent = `Streak: ${state.streak}`;
+  progressEl.textContent = `${t("progress")} ${state.currentIndex + 1} / ${questions.length}`;
+  scoreEl.textContent = `${t("score")} ${getScore()}`;
+  streakEl.textContent = `${t("streak")} ${state.streak}`;
   progressBarEl.style.width = `${((state.currentIndex + 1) / questions.length) * 100}%`;
 }
 
@@ -324,7 +435,7 @@ function renderFlaggedList() {
 
   flaggedListEl.innerHTML = "";
   if (!flagged.length) {
-    flaggedListEl.textContent = "None";
+    flaggedListEl.textContent = t("none");
     return;
   }
 
@@ -332,7 +443,7 @@ function renderFlaggedList() {
     const pill = document.createElement("button");
     pill.type = "button";
     pill.className = "flag-pill";
-    pill.textContent = `Q${item.idx + 1}`;
+    pill.textContent = `${t("qPrefix")}${item.idx + 1}`;
     pill.addEventListener("click", () => {
       state.currentIndex = item.idx;
       renderQuestion();
@@ -346,7 +457,12 @@ function updateActionButtons() {
   prevBtn.disabled = state.currentIndex === 0;
   nextBtn.disabled = state.currentIndex === questions.length - 1;
   submitBtn.classList.toggle("hidden", qState.answered);
-  flagBtn.textContent = qState.flagged ? "Unflag" : "Flag";
+
+  prevBtn.textContent = t("prev");
+  nextBtn.textContent = t("next");
+  submitBtn.textContent = t("submit");
+  finishBtn.textContent = t("finish");
+  flagBtn.textContent = qState.flagged ? t("unflag") : t("flag");
 }
 
 function renderQuestion() {
@@ -392,9 +508,10 @@ function renderQuestion() {
   if (qState.answered) {
     feedbackEl.className = `feedback ${qState.isCorrect ? "correct" : "wrong"}`;
     feedbackEl.innerHTML = `
-      <strong>${qState.isCorrect ? "Correct!" : "Not correct."}</strong><br>
-      Correct answer: <strong>${currentQuestion.options[currentQuestion.answerIndex]}</strong><br>
-      Why: ${currentQuestion.explanation}
+      <strong>${qState.isCorrect ? t("correct") : t("incorrect")}</strong><br>
+      ${t("correctAnswer")}: <strong>${currentQuestion.options[currentQuestion.answerIndex]}</strong><br>
+      ${t("slidePhrase")}: <em class="source-phrase">"${currentQuestion.sourcePhrase}"</em><br>
+      ${t("why")}: ${currentQuestion.explanation}
     `;
   } else {
     feedbackEl.className = "feedback hidden";
@@ -430,7 +547,7 @@ function finalizeAnswer(selectedIndex) {
   }
 
   if (selectedIndex === null) {
-    window.alert("Please choose an option before submitting.");
+    window.alert(t("chooseAlert"));
     return false;
   }
 
@@ -477,7 +594,7 @@ function toggleFlag() {
   qState.flagged = !qState.flagged;
   renderNavigator();
   renderFlaggedList();
-  flagBtn.textContent = qState.flagged ? "Unflag" : "Flag";
+  flagBtn.textContent = qState.flagged ? t("unflag") : t("flag");
 }
 
 function finishQuiz() {
@@ -486,7 +603,7 @@ function finishQuiz() {
     const firstUnanswered = state.questionStates.findIndex((item) => !item.answered);
     state.currentIndex = firstUnanswered === -1 ? state.currentIndex : firstUnanswered;
     renderQuestion();
-    window.alert(`You still have ${unanswered} unanswered question(s). Please answer them before finishing.`);
+    window.alert(formatMessage("unansweredAlert", { count: unanswered }));
     return;
   }
   showResults();
@@ -499,8 +616,12 @@ function showResults() {
   const score = getScore();
   const accuracy = Math.round((score / questions.length) * 100);
   const flaggedCount = state.questionStates.filter((item) => item.flagged).length;
-  finalScoreEl.textContent = `Final score: ${score} / ${questions.length} (${accuracy}%)`;
-  finalDetailsEl.textContent = `Best streak: ${state.bestStreak} | Flagged: ${flaggedCount}`;
+  finalScoreEl.textContent = `${t("finalScore")} ${score} / ${questions.length} (${accuracy}%)`;
+  finalDetailsEl.textContent = formatMessage("details", {
+    streak: state.bestStreak,
+    flagged: flaggedCount
+  });
+
   reviewListEl.innerHTML = "";
 
   questions.forEach((question, index) => {
@@ -508,10 +629,11 @@ function showResults() {
     const block = document.createElement("article");
     block.className = `review-item ${item.isCorrect ? "correct" : "wrong"}`;
     block.innerHTML = `
-      <strong>Q${index + 1}: ${item.isCorrect ? "Correct" : "Wrong"} ${item.flagged ? "(Flagged)" : ""}</strong>
+      <strong>${t("qPrefix")}${index + 1}: ${item.isCorrect ? t("reviewCorrect") : t("reviewWrong")} ${item.flagged ? t("flaggedTag") : ""}</strong>
       <div>${question.question}</div>
-      <div>Your answer: ${question.options[item.selectedIndex]}</div>
-      <div>Right answer: ${question.options[question.answerIndex]}</div>
+      <div>${t("why")}: ${question.explanation}</div>
+      <div>${t("correctAnswer")}: ${question.options[question.answerIndex]}</div>
+      <div>${t("slidePhrase")}: "${question.sourcePhrase}"</div>
     `;
     reviewListEl.appendChild(block);
   });
@@ -540,7 +662,7 @@ function launchConfetti() {
 }
 
 function restartQuiz() {
-  questions = shuffle(generateQuestions()).map((q, idx) => ({ ...q, id: idx + 1 }));
+  questions = shuffle(generateQuestions(currentLang)).map((q, idx) => ({ ...q, id: idx + 1 }));
   state = createState();
   resultCard.classList.add("hidden");
   quizCard.classList.remove("hidden");
@@ -562,10 +684,8 @@ function moveOptionSelection(step) {
   if (current === null) {
     current = step > 0 ? -1 : 0;
   }
-  const next = current === -1
-    ? 0
-    : (current + step + radios.length) % radios.length;
 
+  const next = current === -1 ? 0 : (current + step + radios.length) % radios.length;
   radios[next].checked = true;
   radios[next].dispatchEvent(new Event("change", { bubbles: true }));
 }
@@ -576,7 +696,8 @@ function handleKeyboardControls(event) {
   }
 
   const key = event.key;
-  if (key === "ArrowDown" || key === "ArrowUp" || key === "ArrowLeft" || key === "ArrowRight" || key === "Enter" || key.toLowerCase() === "f") {
+  const lowered = key.toLowerCase();
+  if (key === "ArrowDown" || key === "ArrowUp" || key === "ArrowLeft" || key === "ArrowRight" || key === "Enter" || lowered === "f") {
     event.preventDefault();
   } else {
     return;
@@ -598,7 +719,7 @@ function handleKeyboardControls(event) {
     nextQuestion();
     return;
   }
-  if (key.toLowerCase() === "f") {
+  if (lowered === "f") {
     toggleFlag();
     return;
   }
@@ -613,6 +734,19 @@ function handleKeyboardControls(event) {
   }
 }
 
+function setLanguage(lang) {
+  if (lang !== "en" && lang !== "ru") {
+    return;
+  }
+  currentLang = lang;
+  questions = shuffle(generateQuestions(currentLang)).map((q, idx) => ({ ...q, id: idx + 1 }));
+  state = createState();
+  resultCard.classList.add("hidden");
+  quizCard.classList.remove("hidden");
+  updateStaticText();
+  renderQuestion();
+}
+
 optionsFormEl.addEventListener("change", markSelectedOption);
 submitBtn.addEventListener("click", submitAnswer);
 prevBtn.addEventListener("click", prevQuestion);
@@ -620,6 +754,9 @@ nextBtn.addEventListener("click", nextQuestion);
 flagBtn.addEventListener("click", toggleFlag);
 finishBtn.addEventListener("click", finishQuiz);
 restartBtn.addEventListener("click", restartQuiz);
+langEnBtn.addEventListener("click", () => setLanguage("en"));
+langRuBtn.addEventListener("click", () => setLanguage("ru"));
 document.addEventListener("keydown", handleKeyboardControls);
 
+updateStaticText();
 renderQuestion();

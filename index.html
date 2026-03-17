@@ -9,9 +9,15 @@
 <body>
   <main class="app">
     <header class="header">
-      <h1>Business Administration Revision Quiz</h1>
-      <p>Test mode: 100 questions, one-by-one, with instant correct-answer feedback.</p>
-      <p class="controls-hint">Keyboard: ↑/↓ choose option, Enter submit/next, ←/→ navigate, F flag.</p>
+      <div class="header-top">
+        <h1 id="quiz-title">Business Administration Revision Quiz</h1>
+        <div class="lang-switch" aria-label="Language switch">
+          <button id="lang-en" class="lang-btn active" type="button">EN</button>
+          <button id="lang-ru" class="lang-btn" type="button">RU</button>
+        </div>
+      </div>
+      <p id="quiz-subtitle">Test mode: 100 questions, one-by-one, with instant correct-answer feedback.</p>
+      <p id="controls-hint" class="controls-hint">Keyboard: ↑/↓ choose option, Enter submit/next, ←/→ navigate, F flag.</p>
     </header>
 
     <section id="quiz-card" class="card">
@@ -42,17 +48,17 @@
       </div>
 
       <div class="navigator">
-        <h3>Question Navigation</h3>
+        <h3 id="nav-title">Question Navigation</h3>
         <div id="question-nav" class="question-nav"></div>
         <div class="flagged-wrap">
-          <strong>Flagged:</strong>
+          <strong id="flagged-label">Flagged:</strong>
           <div id="flagged-list">None</div>
         </div>
       </div>
     </section>
 
     <section id="result-card" class="card hidden">
-      <h2>Quiz Finished</h2>
+      <h2 id="result-title">Quiz Finished</h2>
       <p id="final-score"></p>
       <p id="final-details"></p>
       <button id="restart-btn" class="btn primary" type="button">Restart Quiz</button>
